@@ -6,9 +6,9 @@
     "activeFile": "maps/HighriseCity.tmx",
     "expandedProjectPaths": [
         "tilesets",
-        "maps",
+        ".",
         "images",
-        "."
+        "maps"
     ],
     "fileStates": {
         "HighriseCity.tmx": {
