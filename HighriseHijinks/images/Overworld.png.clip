@@ -1,0 +1,16 @@
+{
+    "frame": {
+        "width": 32,
+        "height": 32
+    },
+    "spacing": {
+        "horizontal": 0,
+        "vertical": 0
+    },
+    "bounds": {
+        "left": 0,
+        "top": 0,
+        "width": 96,
+        "height": 96
+    }
+}
