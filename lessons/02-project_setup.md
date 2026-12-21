@@ -100,4 +100,4 @@ python main.py
 ```
 
 At this point, we should see this:
-[project setup](https://github.com/DylanCheetah/highrise-hijinks/blob/main/lessons/screenshots/01-project_setup.png?raw=true)
+![project setup](https://github.com/DylanCheetah/highrise-hijinks/blob/main/lessons/screenshots/01-project_setup.png?raw=true)
