@@ -56,7 +56,7 @@ class TitleScreen(Scene):
 
         if self.hint_alpha < 0 or self.hint_alpha > 255:
             self.hint_alpha_inc = -self.hint_alpha_inc
-            self.hint_alpha = max(min(self.hint_alpha, 255), 0)
+            self.hint_alpha = pygame.math.clamp(self.hint_alpha, 0, 255)
 
         self.hint_text.set_alpha(int(self.hint_alpha))
 
