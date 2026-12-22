@@ -5,6 +5,9 @@ A simple platforming game made with pygame-ce, pymunk, and pytmx.
 
 import pygame
 
+from scene import Scene
+from scenes.title_screen import TitleScreen
+
 
 # Constants
 # =========
@@ -25,6 +28,8 @@ def main() -> None:
     clock = pygame.time.Clock()
     dt = 0
 
+    TitleScreen().make_active()
+
     # Main Loop
     while True:
         # Process events
@@ -33,8 +38,15 @@ def main() -> None:
             if event.type == pygame.QUIT:
                 return
 
+            # Pass event to scene event handler callback
+            Scene.get_active().on_event(event)
+
         # Clear the screen
         screen.fill(CLEAR_COLOR)
+
+        # Update and draw the active scene
+        Scene.get_active().update(dt)
+        Scene.get_active().draw(screen)
 
         # Swap buffers
         pygame.display.flip()
