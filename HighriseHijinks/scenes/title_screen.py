@@ -7,6 +7,7 @@ import pygame
 
 from constants import *
 import res_mgr
+from scenes.game import Game
 from scene import Scene
 
 
@@ -48,7 +49,10 @@ class TitleScreen(Scene):
         self.hint_alpha_inc = -.25
 
     def on_event(self, event: pygame.event.Event) -> None:
-        pass
+        # Start the game when a mouse button or key is pressed
+        if (event.type == pygame.MOUSEBUTTONDOWN or
+            event.type == pygame.KEYDOWN):
+            Game().make_active()
 
     def update(self, dt: float) -> None:
         # Update hint text alpha
