@@ -323,4 +323,4 @@ if __name__ == "__main__":
 In our main function we will need to create an instance of our `TitleScreen` class and make it the active scene before entering the main loop. In our event handling loop we need to pass each pending event to the `on_event` method of the active scene. And after we clear the window we need to call the `update` and `draw` methods of the active scene.
 
 If we run our game at this point we should see this:
-![title scree](https://github.com/DylanCheetah/highrise-hijinks/blob/main/lessons/screenshots/02-title_screen.png?raw=true)
+![title screen](https://github.com/DylanCheetah/highrise-hijinks/blob/main/lessons/screenshots/02-title_screen.png?raw=true)
