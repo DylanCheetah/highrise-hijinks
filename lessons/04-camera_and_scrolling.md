@@ -292,6 +292,6 @@ class TitleScreen(Scene):
 ```
 
 Now we should be able to start the game by clicking or pressing a key. If we run our game at this point we should see the following:
-*screenshots*
+![camera test](https://github.com/DylanCheetah/highrise-hijinks/blob/main/lessons/screenshots/03-camera_test.png?raw=true)
 
 We can also be able to move the camera by pressing the W, A, S, and D keys.
