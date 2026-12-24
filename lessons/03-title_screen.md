@@ -210,7 +210,7 @@ class TitleScreen(Scene):
 
         # Set initial hint text alpha and alpha increment
         self.hint_alpha = 255
-        self.hint_alpha_inc = -.25
+        self.hint_alpha_inc = -200
 
     def on_event(self, event: pygame.event.Event) -> None:
         pass
@@ -311,7 +311,7 @@ def main() -> None:
         pygame.display.flip()
 
         # Cap framerate at 60 FPS
-        dt = clock.tick(TARGET_FPS)
+        dt = clock.tick(TARGET_FPS) / 1000
 
 
 # Entrypoint

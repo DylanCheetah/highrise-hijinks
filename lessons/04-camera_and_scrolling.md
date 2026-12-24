@@ -116,16 +116,16 @@ class Game(Scene):
         # Handle key down
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_a:
-                self.cam_inc.x = -1
+                self.cam_inc.x = -200
 
             elif event.key == pygame.K_d:
-                self.cam_inc.x = 1
+                self.cam_inc.x = 200
 
             elif event.key == pygame.K_w:
-                self.cam_inc.y = -1
+                self.cam_inc.y = -200
 
             elif event.key == pygame.K_s:
-                self.cam_inc.y = 1
+                self.cam_inc.y = 200
 
         # Handle key up
         elif event.type == pygame.KEYUP:
@@ -243,7 +243,7 @@ class TitleScreen(Scene):
 
         # Set initial hint text alpha and alpha increment
         self.hint_alpha = 255
-        self.hint_alpha_inc = -.25
+        self.hint_alpha_inc = -200
 
     def on_event(self, event: pygame.event.Event) -> None:
         # Start the game when a mouse button or key is pressed

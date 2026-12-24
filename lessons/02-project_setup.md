@@ -86,7 +86,7 @@ def main() -> None:
         pygame.display.flip()
 
         # Cap framerate at 60 FPS
-        dt = clock.tick(TARGET_FPS)
+        dt = clock.tick(TARGET_FPS) / 1000
 
 
 # Entrypoint

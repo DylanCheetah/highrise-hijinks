@@ -46,7 +46,7 @@ class TitleScreen(Scene):
 
         # Set initial hint text alpha and alpha increment
         self.hint_alpha = 255
-        self.hint_alpha_inc = -.25
+        self.hint_alpha_inc = -200
 
     def on_event(self, event: pygame.event.Event) -> None:
         # Start the game when a mouse button or key is pressed

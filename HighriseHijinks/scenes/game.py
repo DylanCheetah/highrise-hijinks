@@ -29,16 +29,16 @@ class Game(Scene):
         # Handle key down
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_a:
-                self.cam_inc.x = -1
+                self.cam_inc.x = -200
 
             elif event.key == pygame.K_d:
-                self.cam_inc.x = 1
+                self.cam_inc.x = 200
 
             elif event.key == pygame.K_w:
-                self.cam_inc.y = -1
+                self.cam_inc.y = -200
 
             elif event.key == pygame.K_s:
-                self.cam_inc.y = 1
+                self.cam_inc.y = 200
 
         # Handle key up
         elif event.type == pygame.KEYUP:
