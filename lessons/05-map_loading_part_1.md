@@ -156,6 +156,7 @@ class Game(Scene):
             screen.blit(layer, rect)
 
         # Draw debug layer
+        self.dbg_layer.fill((0, 0, 0, 0))
         self.space.debug_draw(self.draw_opts)
         rect = self.dbg_layer.get_rect()
         Camera.get_active().apply(rect)
