@@ -13,6 +13,8 @@ from pytmx.util_pygame import load_pygame
 
 from camera import Camera
 from constants import *
+from objects.items import GoldenHammer
+from objects.platforms import MovingPlatform
 from scene import Scene
 import res_mgr
 
@@ -40,6 +42,9 @@ class Game(Scene):
         self.dbg_layer = pygame.Surface(map_rect.size)
         self.dbg_layer.set_colorkey((0, 0, 0, 255))
         self.dbg_layer.set_alpha(128)
+
+        self.platforms = pygame.sprite.Group()
+        self.hammer = pygame.sprite.GroupSingle()
 
         self.space = pymunk.Space()
         self.draw_opts = DrawOptions(self.dbg_layer)
@@ -97,6 +102,34 @@ class Game(Scene):
                     if obj.properties["Type"] == "SpawnPoint":
                         spawn_point = (obj.x, obj.y)
 
+            # Objects layer?
+            elif layer.name == "Objects":
+                # Load objects
+                obj: pytmx.TiledObject
+
+                for obj in layer:
+                    # Moving platform?
+                    if obj.properties["Type"] == "MovingPlatform":
+                        self.platforms.add(
+                            MovingPlatform(
+                                self.space,
+                                (
+                                    obj.x, 
+                                    obj.y
+                                ),
+                                (
+                                    obj.properties["DestX"], 
+                                    obj.properties["DestY"]
+                                )
+                            )
+                        )
+
+                    # Golden hammer?
+                    elif obj.properties["Type"] == "GoldenHammer":
+                        self.hammer.add(
+                            GoldenHammer(self.space, (obj.x, obj.y))
+                        )
+
         # Create main camera
         cam = Camera(map_rect)
         cam.make_active()
@@ -142,6 +175,10 @@ class Game(Scene):
         # Update physics space
         self.space.step(dt)
 
+        # Update sprites
+        self.platforms.update(dt)
+        self.hammer.update(dt)
+
     def draw(self, screen: pygame.Surface) -> None:
         # Draw the tile layers
         layer: pygame.Surface
@@ -151,7 +188,12 @@ class Game(Scene):
             Camera.get_active().apply(rect)
             screen.blit(layer, rect)
 
+        # Draw the sprites
+        self.platforms.draw(screen)
+        self.hammer.draw(screen)
+
         # Draw debug layer
+        self.dbg_layer.fill((0, 0, 0, 0))
         self.space.debug_draw(self.draw_opts)
         rect = self.dbg_layer.get_rect()
         Camera.get_active().apply(rect)

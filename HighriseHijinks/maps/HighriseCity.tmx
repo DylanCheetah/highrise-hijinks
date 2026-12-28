@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="120" height="40" tilewidth="32" tileheight="32" infinite="0" nextlayerid="7" nextobjectid="23">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="120" height="40" tilewidth="32" tileheight="32" infinite="0" nextlayerid="7" nextobjectid="25">
  <tileset firstgid="1" source="../tilesets/Overworld.tsx"/>
  <tileset firstgid="10" source="../tilesets/Platforms.tsx"/>
  <tileset firstgid="11" source="../tilesets/Objects.tsx"/>
@@ -215,6 +215,18 @@
     <property name="Type" value="StaticBody"/>
    </properties>
   </object>
+  <object id="23" x="-32" y="0" width="32" height="1280">
+   <properties>
+    <property name="Shape" value="Rectangle"/>
+    <property name="Type" value="StaticBody"/>
+   </properties>
+  </object>
+  <object id="24" x="3840" y="0" width="32" height="1280">
+   <properties>
+    <property name="Shape" value="Rectangle"/>
+    <property name="Type" value="StaticBody"/>
+   </properties>
+  </object>
  </objectgroup>
  <objectgroup id="6" name="Metadata">
   <object id="21" x="64" y="1184">
@@ -222,11 +234,6 @@
     <property name="Type" value="SpawnPoint"/>
    </properties>
    <point/>
-  </object>
-  <object id="22" x="3104" y="32" width="32" height="32">
-   <properties>
-    <property name="Type" value="Goal"/>
-   </properties>
   </object>
  </objectgroup>
 </map>
