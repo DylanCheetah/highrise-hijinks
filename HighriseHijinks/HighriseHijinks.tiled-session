@@ -5,9 +5,9 @@
     },
     "activeFile": "maps/HighriseCity.tmx",
     "expandedProjectPaths": [
+        "images",
         "tilesets",
         ".",
-        "images",
         "maps"
     ],
     "fileStates": {
@@ -33,10 +33,10 @@
         },
         "maps/HighriseCity.tmx": {
             "scale": 1,
-            "selectedLayer": 4,
+            "selectedLayer": 3,
             "viewCenter": {
-                "x": 3418,
-                "y": 225
+                "x": 427.5,
+                "y": 1002
             }
         },
         "maps/Objects.tsx": {

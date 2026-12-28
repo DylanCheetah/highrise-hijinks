@@ -313,4 +313,5 @@ class Game(Scene):
 In our constructor we need to create a sprite group for our platforms and another for our hammer before we process each map layer. Then we add a condition to process the "Objects" layer of our map. We check the "Type" element of each object's properties dict to determine if it is a moving platform or a hammer. Moving platforms will additionally have "DestX" and "DestY" elements in their properties dict which we will pass to the constructor of our `MovingPlatform` class as the last parameter. Each moving platform will be added to the platforms group and the hammer will be added to the hammer group. In our `update` method we will need to update each of our sprite groups and in our `draw` method we will need to draw each of our sprite groups.
 
 If we run our game at this point there should be 2 moving platforms and a golden hammer:
-*screenshot*
+![moving platforms](https://github.com/DylanCheetah/highrise-hijinks/blob/main/lessons/screenshots/05-moving_platforms.png?raw=true)
+![hammer](https://github.com/DylanCheetah/highrise-hijinks/blob/main/lessons/screenshots/06-hammer.png?raw=true)
