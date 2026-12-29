@@ -17,7 +17,8 @@ import res_mgr
 # Classes
 # =======
 class MovingPlatform(pygame.sprite.Sprite):
-    def __init__(self, space: pymunk.Space, start: tuple, dest: tuple):
+    def __init__(self, space: pymunk.Space, start: tuple[float, float], 
+                 dest: tuple[float, float]):
         super().__init__()
 
         # Load image and set rect
@@ -25,13 +26,14 @@ class MovingPlatform(pygame.sprite.Sprite):
         self.rect = self.image.get_rect()
 
         # Calculate start pos, dest pos, and pos
-        self.start_pos = start
-        self.dest_pos = dest
+        self.start_pos = pymunk.Vec2d(*start)
+        self.dest_pos = pymunk.Vec2d(*dest)
         self.pos = self.start_pos
 
         # Create physics body
         self.body = pymunk.Body(body_type=pymunk.Body.KINEMATIC)
         self.shape = pymunk.Poly.create_box(self.body, self.rect.size)
+        self.shape.friction = .5
         space.add(self.body, self.shape)
 
         # Initialize lerp timer
@@ -39,7 +41,9 @@ class MovingPlatform(pygame.sprite.Sprite):
 
     def update(self, dt: float) -> None:
         # Update position
-        self.pos = (
+        # Note: You must use velocity to drive the platform position in order
+        # to avoid bugs where objects fall through the moving platform.
+        self.pos = pymunk.Vec2d(
             pygame.math.lerp(
                 self.start_pos[0], 
                 self.dest_pos[0], 
@@ -52,7 +56,7 @@ class MovingPlatform(pygame.sprite.Sprite):
             )
         )
         self.rect.topleft = self.pos
-        self.body.position = self.rect.center
+        self.body.velocity = (self.rect.center - self.body.position) / dt
 
         # Apply camera transform
         Camera.get_active().apply(self.rect)
@@ -65,7 +69,7 @@ class MovingPlatform(pygame.sprite.Sprite):
             self.start_pos, self.dest_pos = self.dest_pos, self.start_pos
 ```
 
-Our `MovingPlatform` class will extend the `pygame.sprite.Sprite` class. Its constructor will require 3 parameters in addition to `self`. `space` is the physics space for our game, `start` is the starting position of the platform, and `dest` is the destination position of the platform. Inside the constructor we must first call the base constructor. Then we need to load the steel tubing platform image and get its rect. Next we need to calculate the start and destination positions of the platform as well as the current position. Afterwards we need to create the physics body and shape for our platform. Since moving platforms are moved by the game code rather than the physics engine, we need to set the type of the physics body to kinematic. The shape will be a rectangle. We also need to add the physics body and shape to our physics space. Lastly, we need to create a timer we will use to animate the position of each platform. Our `update` method will accept 1 parameter other than `self`. The `dt` parameter will be the delta time. Inside our `update` method we will calculate the position of the platform using `pygame.math.lerp`. `pygame.math.lerp` interpolates between 2 values based on the third parameter. If the third parameter is 0, the return value will be the first value. If the third parameter is 1, the return value will be the second value. If the third parameter is in between 0 and 1, the return value will lie between the two values. We need to interpolate for both x and y given the start and destination positions. Afterwards, we will update the position of our rectangle and physics body. Then we need to apply the transform of the active camera to our rectangle as well. Next we need to increment our timer by the desired movement percentage times the delta time. If the timer is greater than 1, we will reset it and invert the start and destination positions of the platform to reverse its movement direction. Now we need to create `HighriseHijinks/objects/items.py` with the following content:
+Our `MovingPlatform` class will extend the `pygame.sprite.Sprite` class. Its constructor will require 3 parameters in addition to `self`. `space` is the physics space for our game, `start` is the starting position of the platform, and `dest` is the destination position of the platform. Inside the constructor we must first call the base constructor. Then we need to load the steel tubing platform image and get its rect. Next we need to calculate the start and destination positions of the platform as well as the current position. We will store these 2 values as `pymunk.Vec2d` objects so we can do vector math more easily later. Afterwards we need to create the physics body and shape for our platform. Since moving platforms are moved by the game code rather than the physics engine, we need to set the type of the physics body to kinematic. The shape will be a rectangle and we will set friction to .5 so the player won't slide off the platform. We also need to add the physics body and shape to our physics space. Lastly, we need to create a timer we will use to animate the position of each platform. Our `update` method will accept 1 parameter other than `self`. The `dt` parameter will be the delta time. Inside our `update` method we will calculate the position of the platform using `pygame.math.lerp`. `pygame.math.lerp` interpolates between 2 values based on the third parameter. If the third parameter is 0, the return value will be the first value. If the third parameter is 1, the return value will be the second value. If the third parameter is in between 0 and 1, the return value will lie between the two values. We need to interpolate for both x and y given the start and destination positions. Afterwards, we will update the position of our rectangle. However, we cannot directly set the position of our physics body because it will cause the collision solver to malfunction and allow the player to fall through the platform. To prevent this we need to instead calculate the velocity needed to move the platform to the desired position with the formula `(dest_pos - current_pos) / dt` Then we need to apply the transform of the active camera to our rectangle as well. Next we need to increment our timer by the desired movement percentage times the delta time. If the timer is greater than 1, we will reset it and invert the start and destination positions of the platform to reverse its movement direction. Now we need to create `HighriseHijinks/objects/items.py` with the following content:
 ```python
 """Highrise Hijinks - Items
 
@@ -82,7 +86,7 @@ import res_mgr
 # Classes
 # =======
 class GoldenHammer(pygame.sprite.Sprite):
-    def __init__(self, space: pymunk.Space, pos: tuple):
+    def __init__(self, space: pymunk.Space, pos: tuple[float, float]):
         super().__init__()
 
         # Load image and get rect
@@ -198,6 +202,7 @@ class Game(Scene):
                                 col.height
                             )
                             shape = pymunk.Poly.create_box(body, rect.size)
+                            shape.friction = .5
                             body.position = rect.center
 
                         self.space.add(body, shape)

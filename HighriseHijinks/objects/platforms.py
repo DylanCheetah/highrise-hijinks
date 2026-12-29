@@ -13,7 +13,8 @@ import res_mgr
 # Classes
 # =======
 class MovingPlatform(pygame.sprite.Sprite):
-    def __init__(self, space: pymunk.Space, start: tuple, dest: tuple):
+    def __init__(self, space: pymunk.Space, start: tuple[float, float], 
+                 dest: tuple[float, float]):
         super().__init__()
 
         # Load image and set rect
@@ -21,13 +22,14 @@ class MovingPlatform(pygame.sprite.Sprite):
         self.rect = self.image.get_rect()
 
         # Calculate start pos, dest pos, and pos
-        self.start_pos = start
-        self.dest_pos = dest
+        self.start_pos = pymunk.Vec2d(*start)
+        self.dest_pos = pymunk.Vec2d(*dest)
         self.pos = self.start_pos
 
         # Create physics body
         self.body = pymunk.Body(body_type=pymunk.Body.KINEMATIC)
         self.shape = pymunk.Poly.create_box(self.body, self.rect.size)
+        self.shape.friction = .5
         space.add(self.body, self.shape)
 
         # Initialize lerp timer
@@ -35,7 +37,9 @@ class MovingPlatform(pygame.sprite.Sprite):
 
     def update(self, dt: float) -> None:
         # Update position
-        self.pos = (
+        # Note: You must use velocity to drive the platform position in order
+        # to avoid bugs where objects fall through the moving platform.
+        self.pos = pymunk.Vec2d(
             pygame.math.lerp(
                 self.start_pos[0], 
                 self.dest_pos[0], 
@@ -48,7 +52,7 @@ class MovingPlatform(pygame.sprite.Sprite):
             )
         )
         self.rect.topleft = self.pos
-        self.body.position = self.rect.center
+        self.body.velocity = (self.rect.center - self.body.position) / dt
 
         # Apply camera transform
         Camera.get_active().apply(self.rect)

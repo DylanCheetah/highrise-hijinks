@@ -13,7 +13,7 @@ import res_mgr
 # Classes
 # =======
 class GoldenHammer(pygame.sprite.Sprite):
-    def __init__(self, space: pymunk.Space, pos: tuple):
+    def __init__(self, space: pymunk.Space, pos: tuple[float, float]):
         super().__init__()
 
         # Load image and get rect
