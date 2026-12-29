@@ -7,6 +7,7 @@ import pygame
 import pymunk
 
 from camera import Camera
+from constants import *
 import res_mgr
 
 
@@ -28,6 +29,7 @@ class GoldenHammer(pygame.sprite.Sprite):
         self.body = pymunk.Body(body_type=pymunk.Body.STATIC)
         self.body.position = self.rect.center
         self.shape = pymunk.Poly.create_box(self.body, self.rect.size)
+        self.shape.collision_type = COL_TYPE_GOLDEN_HAMMER
         self.shape.sensor = True
         space.add(self.body, self.shape)
 
