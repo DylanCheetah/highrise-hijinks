@@ -54,6 +54,20 @@ class Camera(object):
         # Clamp camera rect to map bounds
         self.rect.clamp_ip(self.bounds)
 
+    def center_on(self, x: float, y: float) -> None:
+        """Center the camera on a given point.
+        
+        Params:
+        x - the x coordinate of the point
+        y - the y coordinate of the point
+        
+        Returns:
+        nothing
+        """
+        # Set the position of the camera rect and clamp it to the map bounds
+        self.rect.center = (x, y)
+        self.rect.clamp_ip(self.bounds)
+
     def apply(self, rect: pygame.Rect) -> None:
         """Apply camera transform to a given rectangle."""
         rect.x -= self.rect.x
