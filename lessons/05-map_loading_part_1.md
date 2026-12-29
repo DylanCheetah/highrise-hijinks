@@ -87,6 +87,7 @@ class Game(Scene):
                                 col.height
                             )
                             shape = pymunk.Poly.create_box(body, rect.size)
+                            shape.collision_type = COL_TYPE_ENVIRONMENT
                             shape.friction = .5
                             body.position = rect.center
 
