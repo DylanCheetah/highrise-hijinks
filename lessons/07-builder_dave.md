@@ -560,4 +560,5 @@ class Game(Scene):
 In the constructor of our `Game` class we need to create a sprite group for the player. When we read the spawn point from our map metadata we will create an instance of our `BuilderDave` class. We also need to assign our player collision callback to be called when the player collides with a static or moving platform. And we need to center the camera on the physics body of our player character. We rewrite our `on_event` method so it calls `move_left`, `move_right`, and `jump` when we press the A, D, or J key respectively. Additionally it will call `stop`, `stop`, or `fall` when we release the A, D, or J key respectively. Our `update` method will need to update the player sprite and center the camera on the player once per frame. Lastly, our `draw` method will need to draw the player sprite.
 
 If we run our game at this point, we should be able to move and jump to navigate the map:
-*screenshots*
+![player walk](https://github.com/DylanCheetah/highrise-hijinks/blob/main/lessons/screenshots/07-player_walk.png?raw=true)
+![player jump](https://github.com/DylanCheetah/highrise-hijinks/blob/main/lessons/screenshots/08-player_jump.png?raw=true)
