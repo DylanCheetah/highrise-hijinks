@@ -60,3 +60,39 @@ def load_anim(filename: str, frame_size: Sequence) -> List[pygame.Surface]:
             frames.append(spritesheet.subsurface(x, y, *frame_size))
 
     return frames
+
+
+@functools.cache
+def load_anim_range(
+    filename: str, 
+    frame_size: Sequence, 
+    start: int, 
+    end: int, 
+    flip_x: bool = False, 
+    flip_y: bool = False
+) -> List[pygame.Surface]:
+    """Load a range of frames from a spritesheet animation.
+    
+    Params:
+    filename - the name of each image file to load
+    frame_size - the size of each frame
+    start - the index of the first frame
+    end - the index of the last frame
+    flip_x - if True, flip each frame horizontally
+    flip_y - if True, flip each frame vertically
+
+    Returns:
+    a list of animation frames
+    """
+    # Load the animation range
+    frames = load_anim(filename, frame_size)[start:end]
+
+    # Flip?
+    if flip_x or flip_y:
+        frames = [
+            pygame.transform.flip(frame, flip_x, flip_y) 
+            for frame in frames
+        ]
+
+    # Return frames
+    return frames

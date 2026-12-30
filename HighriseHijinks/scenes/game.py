@@ -3,7 +3,7 @@
 The main game scene.
 """
 
-from typing import Union
+from typing import Any, Union
 
 import pygame
 import pymunk
@@ -12,6 +12,7 @@ import pytmx
 from pytmx.util_pygame import load_pygame
 
 from camera import Camera
+from characters.player import BuilderDave
 from constants import *
 from objects.items import GoldenHammer
 from objects.platforms import MovingPlatform
@@ -36,7 +37,6 @@ class Game(Scene):
             map.width * map.tilewidth, 
             map.height * map.tileheight
         )
-        spawn_point = (0, 0)
 
         self.tile_layers = []
         self.dbg_layer = pygame.Surface(map_rect.size)
@@ -45,8 +45,10 @@ class Game(Scene):
 
         self.platforms = pygame.sprite.Group()
         self.hammer = pygame.sprite.GroupSingle()
+        self.player = pygame.sprite.GroupSingle()
 
         self.space = pymunk.Space()
+        self.space.gravity = (0, 980)
         self.draw_opts = DrawOptions(self.dbg_layer)
         layer: Union[pytmx.TiledTileLayer, pytmx.TiledObjectGroup]
 
@@ -88,6 +90,8 @@ class Game(Scene):
                                 col.height
                             )
                             shape = pymunk.Poly.create_box(body, rect.size)
+                            shape.collision_type = COL_TYPE_ENVIRONMENT
+                            shape.friction = .5
                             body.position = rect.center
 
                         self.space.add(body, shape)
@@ -100,7 +104,9 @@ class Game(Scene):
                 for obj in layer:
                     # Spawn point?
                     if obj.properties["Type"] == "SpawnPoint":
-                        spawn_point = (obj.x, obj.y)
+                        self.player.add(
+                            BuilderDave(self.space, (obj.x, obj.y))
+                        )
 
             # Objects layer?
             elif layer.name == "Objects":
@@ -130,54 +136,71 @@ class Game(Scene):
                             GoldenHammer(self.space, (obj.x, obj.y))
                         )
 
+        # Setup collision handlers
+        try:
+            self.space.on_collision(
+                COL_TYPE_BUILDER_DAVE,
+                COL_TYPE_ENVIRONMENT,
+                begin=self.player.sprite.on_hit_platform
+            )
+            self.space.on_collision(
+                COL_TYPE_BUILDER_DAVE,
+                COL_TYPE_MOVING_PLATFORM,
+                begin=self.player.sprite.on_hit_platform
+            )
+
+        except AttributeError:
+            handler = self.space.add_collision_handler(
+                COL_TYPE_BUILDER_DAVE,
+                COL_TYPE_ENVIRONMENT
+            )
+            handler.begin = self.player.sprite.on_hit_platform
+
+            handler = self.space.add_collision_handler(
+                COL_TYPE_BUILDER_DAVE,
+                COL_TYPE_MOVING_PLATFORM
+            )
+            handler.begin = self.player.sprite.on_hit_platform
+
         # Create main camera
         cam = Camera(map_rect)
         cam.make_active()
-        cam.move_to(*map_rect.bottomleft)
-        self.cam_inc = pygame.math.Vector2(0, 0)
+        cam.center_on(*self.player.sprite.body.position)
 
     def on_event(self, event: pygame.event.Event) -> None:
         # Handle key down
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_a:
-                self.cam_inc.x = -200
+                self.player.sprite.move_left()
 
             elif event.key == pygame.K_d:
-                self.cam_inc.x = 200
+                self.player.sprite.move_right()
 
-            elif event.key == pygame.K_w:
-                self.cam_inc.y = -200
-
-            elif event.key == pygame.K_s:
-                self.cam_inc.y = 200
+            elif event.key == pygame.K_j:
+                self.player.sprite.jump()
 
         # Handle key up
         elif event.type == pygame.KEYUP:
             if event.key == pygame.K_a:
-                self.cam_inc.x = 0
+                self.player.sprite.stop()
 
             elif event.key == pygame.K_d:
-                self.cam_inc.x = 0
+                self.player.sprite.stop()
 
-            elif event.key == pygame.K_w:
-                self.cam_inc.y = 0
-
-            elif event.key == pygame.K_s:
-                self.cam_inc.y = 0
+            elif event.key == pygame.K_j:
+                self.player.sprite.fall()
 
     def update(self, dt: float) -> None:
-        # Update the camera position
-        Camera.get_active().move(
-            self.cam_inc.x * dt,
-            self.cam_inc.y * dt
-        )
-
         # Update physics space
         self.space.step(dt)
 
         # Update sprites
         self.platforms.update(dt)
         self.hammer.update(dt)
+        self.player.update(dt)
+
+        # Update the camera position
+        Camera.get_active().center_on(*self.player.sprite.body.position)
 
     def draw(self, screen: pygame.Surface) -> None:
         # Draw the tile layers
@@ -191,6 +214,7 @@ class Game(Scene):
         # Draw the sprites
         self.platforms.draw(screen)
         self.hammer.draw(screen)
+        self.player.draw(screen)
 
         # Draw debug layer
         self.dbg_layer.fill((0, 0, 0, 0))

@@ -5,10 +5,10 @@
     },
     "activeFile": "maps/HighriseCity.tmx",
     "expandedProjectPaths": [
-        "images",
+        "maps",
         "tilesets",
-        ".",
-        "maps"
+        "images",
+        "."
     ],
     "fileStates": {
         "HighriseCity.tmx": {
