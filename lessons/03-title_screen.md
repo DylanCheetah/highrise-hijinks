@@ -153,18 +153,27 @@ Next we need to define some constants which will be used by multiple parts of ou
 Constants used by multiple parts of the game.
 """
 
-# Constants
-# =========
+# Text Attribute Constants
 TEXT_SIZE_LARGE = 48
 TEXT_SIZE_MEDIUM = 24
 TEXT_COLOR_WHITE = (255, 255, 255, 255)
 
+# Collision Type Constants
 COL_TYPE_ENVIRONMENT     = 0
 COL_TYPE_MOVING_PLATFORM = 1
 COL_TYPE_GOLDEN_HAMMER   = 2
 COL_TYPE_BUILDER_DAVE    = 3
 COL_TYPE_PIGEON          = 4
 COL_TYPE_POOP            = 5
+
+# Frame Size Constants
+FRAME_SIZE_TALL = (32, 64)
+
+# Player State Constants
+PLAYER_STATE_STAND = 0
+PLAYER_STATE_WALK  = 1
+PLAYER_STATE_JUMP  = 2
+PLAYER_STATE_FALL  = 3
 ```
 
 Now we need to create a `scenes` folder inside our `HighriseHijinks` folder. Afterwards, we can create
