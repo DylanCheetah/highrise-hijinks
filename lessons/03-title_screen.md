@@ -169,6 +169,12 @@ COL_TYPE_POOP            = 5
 # Frame Size Constants
 FRAME_SIZE_TALL = (32, 64)
 
+# Animation Constants
+ANIM_PLAYER_STAND = (6, 8)
+ANIM_PLAYER_WALK  = (0, 4)
+ANIM_PLAYER_JUMP  = (4, 6)
+ANIM_PLAYER_FALL  = ANIM_PLAYER_JUMP
+
 # Player State Constants
 PLAYER_STATE_STAND = 0
 PLAYER_STATE_WALK  = 1
