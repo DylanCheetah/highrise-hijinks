@@ -12,7 +12,7 @@ highrise-hijinks/
             Overworld.png
             Overworld.png.clip
             Overworld.xcf
-            Pidgeon.png
+            Pigeon.png
             Poop.png
             SteelTubingPlatform.png
         maps/
