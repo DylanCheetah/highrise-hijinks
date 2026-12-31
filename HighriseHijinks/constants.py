@@ -17,7 +17,8 @@ COL_TYPE_PIGEON          = 4
 COL_TYPE_POOP            = 5
 
 # Frame Size Constants
-FRAME_SIZE_TALL = (32, 64)
+FRAME_SIZE_SQUARE = (32, 32)
+FRAME_SIZE_TALL   = (32, 64)
 
 # Animation Constants
 ANIM_PLAYER_STAND = (6, 8)
