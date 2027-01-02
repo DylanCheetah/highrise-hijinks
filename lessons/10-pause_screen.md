@@ -363,4 +363,4 @@ class Game(Scene):
 In the constructor we need to add a paused flag and a pause screen. In our `on_event` method we will flip the state of the paused flag whenever we press the P key. At the top of our `update` method we will return if the paused flag is set to True. In our `draw` method we will draw the pause screen if the paused flag is set to True.
 
 If we run our game at this point we should be able to pause the game by pressing the P key:
-*screenshot*
+![pause screen](https://github.com/DylanCheetah/highrise-hijinks/blob/main/lessons/screenshots/13-pause_screen.png?raw=true)
