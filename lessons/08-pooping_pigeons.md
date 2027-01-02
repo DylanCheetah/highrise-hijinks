@@ -417,4 +417,4 @@ class Game(Scene):
 In our constructor we need to create sprite groups for our pigeons and poop. We also need to create a pigeon spawn timer. In our `update` method we need to update our pigeon spawn timer. If it is less than or equal to 0 we will spawn a pigeon and reset it. We also need to update our pigeon and poop sprite groups. In our `draw` method we need to draw our pigeon and poop sprite groups. We also need to add a `spawn_poop` method which will be called by our pigeons to spawn poop.
 
 If we run our game at this point we should see pigeons flying by and dropping poop periodically:
-*screenshot*
+![pooping pigeons](https://github.com/DylanCheetah/highrise-hijinks/blob/main/lessons/screenshots/09-pooping_pigeons.png?raw=true)
