@@ -19,6 +19,7 @@ from objects.items import GoldenHammer
 from objects.platforms import MovingPlatform
 from objects.projectiles import Poop
 from scene import Scene
+from scenes.game_over_screen import GameOverScreen
 import res_mgr
 
 
@@ -31,6 +32,10 @@ SKY_COLOR = (0, 196, 255, 255)
 # =======
 class Game(Scene):
     def __init__(self):
+        # Initialize game state
+        self.game_over = False
+        self.game_over_screen: GameOverScreen = None
+
         # Load map
         map = load_pygame("maps/HighriseCity.tmx")
         map_rect = pygame.Rect(
@@ -152,6 +157,16 @@ class Game(Scene):
                 COL_TYPE_MOVING_PLATFORM,
                 begin=self.player.sprite.on_hit_platform
             )
+            self.space.on_collision(
+                COL_TYPE_BUILDER_DAVE,
+                COL_TYPE_GOLDEN_HAMMER,
+                begin=self.on_player_hit_hammer
+            )
+            self.space.on_collision(
+                COL_TYPE_BUILDER_DAVE,
+                COL_TYPE_POOP,
+                begin=self.on_player_hit_poop
+            )
 
         except AttributeError:
             handler = self.space.add_collision_handler(
@@ -166,6 +181,18 @@ class Game(Scene):
             )
             handler.begin = self.player.sprite.on_hit_platform
 
+            handler = self.space.add_collision_handler(
+                COL_TYPE_BUILDER_DAVE,
+                COL_TYPE_GOLDEN_HAMMER
+            )
+            handler.begin = self.on_player_hit_hammer
+
+            handler = self.space.add_collision_handler(
+                COL_TYPE_BUILDER_DAVE,
+                COL_TYPE_POOP
+            )
+            handler.begin = self.on_player_hit_poop
+
         # Create main camera
         cam = Camera(map_rect)
         cam.make_active()
@@ -175,6 +202,10 @@ class Game(Scene):
         self.pigeon_spawn_timer = 10
 
     def on_event(self, event: pygame.event.Event) -> None:
+        # Is the game over?
+        if self.game_over:
+            return
+
         # Handle key down
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_a:
@@ -197,7 +228,24 @@ class Game(Scene):
             elif event.key == pygame.K_j:
                 self.player.sprite.fall()
 
+    def on_player_hit_hammer(self, arbiter: pymunk.Arbiter, 
+                             space: pymunk.Space, obj: Any) -> None:
+        # Create game over screen and set game over state
+        self.game_over_screen = GameOverScreen("Goal!")
+        self.game_over = True
+
+    def on_player_hit_poop(self, arbiter: pymunk.Arbiter,
+                           space: pymunk.Space, obj: Any) -> None:
+        # Create game over screen and set game over state
+        self.game_over_screen = GameOverScreen("Game Over")
+        self.game_over = True
+
     def update(self, dt: float) -> None:
+        # Is the game over?
+        if self.game_over:
+            self.game_over_screen.update(dt)
+            return
+
         # Update pigeon spawn timer
         self.pigeon_spawn_timer -= 5 * dt
 
@@ -218,6 +266,12 @@ class Game(Scene):
 
         # Update the camera position
         Camera.get_active().center_on(*self.player.sprite.body.position)
+
+        # Did the player fall off the buildings?
+        if self.player.sprite.rect.y > Camera.get_active().rect.h:
+            # Create game over screen and set game over state
+            self.game_over_screen = GameOverScreen("Game Over")
+            self.game_over = True
 
     def draw(self, screen: pygame.Surface) -> None:
         # Draw the tile layers
@@ -241,6 +295,10 @@ class Game(Scene):
         rect = self.dbg_layer.get_rect()
         Camera.get_active().apply(rect)
         screen.blit(self.dbg_layer, rect)
+
+        # Is the game over?
+        if self.game_over:
+            self.game_over_screen.draw(screen)
 
     def spawn_poop(self, pos: tuple[float, float]) -> None:
         self.poop.add(Poop(self.space, pos))
