@@ -12,10 +12,12 @@ import pytmx
 from pytmx.util_pygame import load_pygame
 
 from camera import Camera
+from characters.enemies import Pigeon
 from characters.player import BuilderDave
 from constants import *
 from objects.items import GoldenHammer
 from objects.platforms import MovingPlatform
+from objects.projectiles import Poop
 from scene import Scene
 import res_mgr
 
@@ -46,6 +48,8 @@ class Game(Scene):
         self.platforms = pygame.sprite.Group()
         self.hammer = pygame.sprite.GroupSingle()
         self.player = pygame.sprite.GroupSingle()
+        self.pigeons = pygame.sprite.Group()
+        self.poop = pygame.sprite.Group()
 
         self.space = pymunk.Space()
         self.space.gravity = (0, 980)
@@ -167,6 +171,9 @@ class Game(Scene):
         cam.make_active()
         cam.center_on(*self.player.sprite.body.position)
 
+        # Setup pigeon spawn timer
+        self.pigeon_spawn_timer = 10
+
     def on_event(self, event: pygame.event.Event) -> None:
         # Handle key down
         if event.type == pygame.KEYDOWN:
@@ -191,6 +198,14 @@ class Game(Scene):
                 self.player.sprite.fall()
 
     def update(self, dt: float) -> None:
+        # Update pigeon spawn timer
+        self.pigeon_spawn_timer -= 5 * dt
+
+        if self.pigeon_spawn_timer <= 0:
+            # Spawn a pigeon and reset the spawn timer
+            self.pigeons.add(Pigeon(self.space))
+            self.pigeon_spawn_timer = 10
+
         # Update physics space
         self.space.step(dt)
 
@@ -198,6 +213,8 @@ class Game(Scene):
         self.platforms.update(dt)
         self.hammer.update(dt)
         self.player.update(dt)
+        self.pigeons.update(dt)
+        self.poop.update(dt)
 
         # Update the camera position
         Camera.get_active().center_on(*self.player.sprite.body.position)
@@ -215,6 +232,8 @@ class Game(Scene):
         self.platforms.draw(screen)
         self.hammer.draw(screen)
         self.player.draw(screen)
+        self.pigeons.draw(screen)
+        self.poop.draw(screen)
 
         # Draw debug layer
         self.dbg_layer.fill((0, 0, 0, 0))
@@ -222,3 +241,6 @@ class Game(Scene):
         rect = self.dbg_layer.get_rect()
         Camera.get_active().apply(rect)
         screen.blit(self.dbg_layer, rect)
+
+    def spawn_poop(self, pos: tuple[float, float]) -> None:
+        self.poop.add(Poop(self.space, pos))
