@@ -358,4 +358,6 @@ class Game(Scene):
 Inside our constructor we will add a game over flag and an attribute to hold a game over screen. We will also add 2 more collision handlers. One for when the player hits the hammer and one for when the player hits poop. Inside our `on_event` method we will return if the game over flag is True. Our `on_player_hit_hammer` and `on_player_hit_poop` methods will both create a game over screen and set the game over flag to True. But the message they show will differ. At the top of our `update` method we will need to update the game over screen and return if the game over flag is True. At the bottom of our `update` method we will need to create a game over screen and set the game over flag to True if the player has fallen outside of the camera viewport. And at the bottom of our `draw` method we will need to draw our game over screen if the game over flag is set to True.
 
 If we run our game at this point we should get a game over screen whenever we reach the hammer, fall off the buildings, or get hit by falling poop:
-*screenshots*
+![goal](https://github.com/DylanCheetah/highrise-hijinks/blob/main/lessons/screenshots/10-goal.png?raw=true)
+![fall](https://github.com/DylanCheetah/highrise-hijinks/blob/main/lessons/screenshots/11-fall.png?raw=true)
+![hit by poop](https://github.com/DylanCheetah/highrise-hijinks/blob/main/lessons/screenshots/12-hit_by_poop.png?raw=true)
