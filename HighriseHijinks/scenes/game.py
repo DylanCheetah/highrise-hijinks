@@ -20,6 +20,7 @@ from objects.platforms import MovingPlatform
 from objects.projectiles import Poop
 from scene import Scene
 from scenes.game_over_screen import GameOverScreen
+from scenes.pause_screen import PauseScreen
 import res_mgr
 
 
@@ -35,6 +36,8 @@ class Game(Scene):
         # Initialize game state
         self.game_over = False
         self.game_over_screen: GameOverScreen = None
+        self.paused = False
+        self.pause_screen = PauseScreen()
 
         # Load map
         map = load_pygame("maps/HighriseCity.tmx")
@@ -217,6 +220,9 @@ class Game(Scene):
             elif event.key == pygame.K_j:
                 self.player.sprite.jump()
 
+            elif event.key == pygame.K_p:
+                self.paused = not self.paused
+
         # Handle key up
         elif event.type == pygame.KEYUP:
             if event.key == pygame.K_a:
@@ -241,6 +247,10 @@ class Game(Scene):
         self.game_over = True
 
     def update(self, dt: float) -> None:
+        # Is the game paused?
+        if self.paused:
+            return
+
         # Is the game over?
         if self.game_over:
             self.game_over_screen.update(dt)
@@ -295,6 +305,10 @@ class Game(Scene):
         rect = self.dbg_layer.get_rect()
         Camera.get_active().apply(rect)
         screen.blit(self.dbg_layer, rect)
+
+        # Is the game paused?
+        if self.paused:
+            self.pause_screen.draw(screen)
 
         # Is the game over?
         if self.game_over:
